@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИП Огурцы от Легенды — Премиальный Хруст</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(39, 174, 96, 0.2) 0%, rgba(11, 15, 25, 0) 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(46, 204, 113, 0.1);
+        }
+
+        header .logo-badge {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        header h1 span {
+            color: #2ecc71;
+            text-shadow: 0 0 20px rgba(46, 204, 113, 0.4);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 60px 0;
+        }
+
+        .feature-box {
+            background: #111827;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #1f2937;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            border-color: #2ecc71;
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.05);
+        }
+
+        .feature-box h3 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-box p {
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 80px 0 40px 0;
+            color: #ffffff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #111827;
+            border-radius: 16px;
+            border: 1px solid #1f2937;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #2ecc71;
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.1);
+        }
+
+        .product-card.premium {
+            border-color: rgba(255, 85, 85, 0.3);
+            background: linear-gradient(145deg, #111827 0%, #1c1010 100%);
+        }
+
+        .product-card.premium:hover {
+            border-color: #ff5555;
+            box-shadow: 0 10px 30px rgba(255, 85, 85, 0.15);
+        }
+
+        .product-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .product-card .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #2ecc71;
+            margin-bottom: 20px;
+            margin-top: auto;
+        }
+
+        .product-card.premium .price {
+            color: #ff5555;
+        }
+
+        .btn {
+            background: #2ecc71;
+            color: #0b0f19;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #27ae60;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .product-card.premium .btn {
+            background: #ff5555;
+            color: #ffffff;
+        }
+
+        .product-card.premium .btn:hover {
+            background: #e04444;
+            box-shadow: 0 0 15px rgba(255, 85, 85, 0.4);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .review-card {
+            background: #111827;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #1f2937;
+            border-top: 4px solid #2ecc71;
+        }
+
+        .review-card.wild {
+            border-top-color: #ff5555;
+        }
+
+        .review-card p {
+            color: #d1d5db;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .review-card strong {
+            color: #ffffff;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .form-section {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 600px;
+            margin: 0 auto 100px auto;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background: #1f2937;
+            border: 2px solid #374151;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2ecc71;
+        }
+
+        footer {
+            background: #070a12;
+            padding: 40px 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            border-top: 1px solid #1f2937;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .form-section { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-badge">Официальный поставщик</div>
+        <h1>ИП <span>Огурцы от Легенды</span></h1>
+        <p>Премиальные фермерские огурцы эксклюзивных сортов. Без химии, с гарантией мощного хруста и моментальной доставкой.</p>
+    </header>
+    <div class="container">
+        
+        <!-- Особенности бренда -->
+        <div class="features">
+            <div class="feature-box">
+                <h3>🟢 Сбор в день заказа</h3>
+                <p>Мы собираем огурцы с грядок рано утром, а днём они уже хрустят у вас на кухне. Максимальная свежесть.</p>
+            </div>
+            <div class="feature-box">
+                <h3>🟢 100% Эко-контроль</h3>
+                <p>Никаких нитратов и ускорителей роста. Только чистая родниковая вода, солнце и наша забота.</p>
+            </div>
+        </div>
+
+        <!-- Витрина -->
+        <h2 class="section-title">Каталог эксклюзивных сортов</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div>
+                    <div class="icon">🥒</div>
+                    <h3>Грунтовные Хрустящие</h3>
+                    <p>Классические пупырчатые огурчики оптимального размера. Твёрдые, сочные, идеальны под картошечку.</p>
+                </div>
+                <div>
+                    <div class="price">150 ₽ / кг</div>
+                    <button class="btn" onclick="selectProduct('Грунтовные Хрустящие')">Заказать сорт</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="icon">🥗</div>
+                    <h3>Гладкие Салатные</h3>
+                    <p>Длинные, нежные огурцы с тонкой кожицей и сладковатым вкусом. Настоящий хит для свежих летних салатов.</p>
+                </div>
+                <div>
+                    <div class="price">120 ₽ / кг</div>
+                    <button class="btn" onclick="selectProduct('Гладкие Салатные')">Заказать сорт</button>
+                </div>
+            </div>
+
+            <div class="product-card premium">
+                <div>
+                    <div class="icon">👹</div>
+                    <h3>Огурец "Дикий Лесной"</h3>
+                    <p>Выращен в спартанских условиях тайги. Обладает аномальной прочностью и хрустом, который слышно в соседнем городе.</p>
+                </div>
+                <div>
+                    <div class="price">990 ₽ / кг</div>
+                    <button class="btn" onclick="selectProduct('Дикий Лесной')">Заказать сорт</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Отзывы -->
+        <h2 class="section-title">Отзывы наших хрустеров</h2>
+        <div class="reviews-grid">
+            <div class="review-card wild">
+                <p>"Взял сорт 'Дикий Лесной' чисто ради хайпа. Ребята, это разрыв! Хрустнул на кухне — проснулся батя в соседней комнате. Огурцы реально дикие, 10 из 10!"</p>
+                
+            </div>
+            <div class="review-card">
+                <p>"Заказал партию салатных для всей семьи на празднование сдачи экзаменов. Привезли за час. Свежие, пахнут настоящей грядкой. ИП Легенда держит марку!"</p>
+            
+            </div>
+        </div>
+
+        <!-- Форма -->
+        <div class="form-section" id="order-form">
+            <h2>Оформить быструю заявку</h2>
+            <form action="https://formspree.io" method="POST" onsubmit="sendOrder(event)">
+                <div class="form-group">
+                    <label for="name">Ваше Имя:</label>
+                    <input type="text" id="name" name="Имя клиента" required placeholder="Как к вам обращаться?">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Номер телефона:</label>
+                    <input type="tel" id="phone" name="Телефон" required placeholder="+7 (999) 000-00-00">
+                </div>
+                <div class="form-group">
+                    <label for="product">Выбранный сорт:</label>
+                    <select id="product" name="Сорт огурцов">
+                        <option value="Грунтовные Хрустящие">Грунтовные Хрустящие (150 ₽/кг)</option>
+                        <option value="Гладкие Салатные">Гладкие Салатные (120 ₽/кг)</option>
+                        <option value="Дикий Лесной">Дикий Лесной (990 ₽/кг) 👹</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Отправить заказ Легенде</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 "Огурцы от Легенды". Все права защищены. Разработано на диком вайбе.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #4b5563; font-style: italic;">Внимание: Данный сайт создан исключительно в учебных целях в качестве эксперимента по вайб-кодингу. Все персонажи, сорта огурцов и отзывы являются вымышленными.</p>
+    </footer>
+
+    <script>
+        function selectProduct(productName) {
+            document.getElementById('product').value = productName;
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sendOrder(event) {
+            const formAction = event.target.getAttribute('action');
+            if (formAction.includes('ЗДЕСЬ_БУДЕТ_ТВОЯ_ССЫЛКА')) {
+                event.preventDefault();
+                const name = document.getElementById('name').value;
+                const product = document.getElementById('product').value;
+                alert('Брат, сайт настроен идеально! Легенда уже собирает сорт "' + product + '" для клиента по имени ' + name + '!');
+            }
+        }
+    </script>
+
+</body>
+</html>
